@@ -11,13 +11,13 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:84px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,sans-serif;overflow-x:clip}
-.w{max-width:1100px;margin-inline:auto;padding-inline:max(4vw,20px)}
+.w{max-width:912px;margin-inline:auto;padding-inline:clamp(20px,4vw,32px)}
 section{padding-block:clamp(48px,6.5vw,84px)}
 h1,h2,h3,h4,p,ul{margin:0}ul{padding:0;list-style:none}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.015em}
 h2{display:flex;align-items:center;gap:24px;font-size:clamp(27px,3.5vw,37px);line-height:1.1;color:var(--acc);margin-bottom:10px}
 h2::after{content:"";flex:1;height:1px;background:var(--line)}
-h2+p{color:var(--soft);margin-bottom:28px}
+h2+p{color:var(--soft);margin-bottom:18px}
 h3{font-size:18.5px;line-height:1.3}
 .k{font-size:13px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--acc)}
 a{color:var(--acc);text-underline-offset:3px;text-decoration-thickness:1px}
@@ -45,11 +45,11 @@ nav b{margin-right:auto}nav b a{font:600 18.5px Fraunces,Georgia,serif;color:var
 nav div div{display:flex;gap:28px;overflow-x:auto;scrollbar-width:none}
 @media(max-width:700px){nav b{display:none}nav div div{gap:18px}nav a{font-size:15px}}
 .hero{background:radial-gradient(ellipse 60% 80% at 85% 15%,var(--tint),transparent)}
-.top{display:grid;grid-template-columns:minmax(0,1fr) clamp(170px,25vw,280px);gap:clamp(24px,5vw,64px);align-items:center;padding-top:clamp(36px,5vw,66px)}
-h1{font-size:clamp(38px,5.8vw,65px);line-height:1.02;letter-spacing:-.025em;margin-top:18px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) clamp(170px,27vw,256px);gap:clamp(24px,4vw,40px);align-items:center;padding-top:clamp(36px,5vw,66px)}
+h1{font-size:clamp(38px,5.8vw,53px);line-height:1.02;letter-spacing:-.025em;margin-top:18px}
 .top img{display:block;width:100%;height:auto;border-radius:50%;border:9px solid var(--chip)}
 .bio{padding-block:clamp(28px,4vw,46px) clamp(44px,6vw,72px)}
-.bio p{font-size:clamp(17px,1.75vw,18.5px);line-height:1.62;max-width:48em}.bio p+p{margin-top:18px}
+.bio p{font-size:clamp(17px,1.75vw,18px);line-height:1.62}.bio p+p{margin-top:18px}
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid var(--line);border-radius:99px;color:var(--ink);background:var(--bg);font-size:15px;font-weight:550;text-decoration:none}
 .links a:hover{border-color:var(--acc);color:var(--acc)}.links a:first-child{background:var(--acc);border-color:var(--acc);color:var(--bg)}
@@ -67,27 +67,30 @@ h1{font-size:clamp(38px,5.8vw,65px);line-height:1.02;letter-spacing:-.025em;marg
 </div></div></header>
 
 <style>
-.cards{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;align-items:flex-start}
-.card{flex:0 0 100%;scroll-snap-align:start;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,34px)}
-.card h3{font-size:clamp(22px,2.7vw,29px);line-height:1.15;margin:10px 0 8px}.card .k{margin-top:26px}.card .d{margin-top:14px;max-width:46em}
-figure{margin:0;background:var(--tint);border-radius:12px;padding:clamp(14px,2.4vw,28px)}
-figure h4{font-size:16px;line-height:1.35;font-weight:600}figcaption{font-size:14px;line-height:1.5;color:var(--soft);margin-top:12px}
-figure svg{display:block;width:100%;overflow:visible}figure text{font:13px Geist,system-ui,sans-serif;fill:var(--soft)}#ev{margin-top:14px}
-.map svg{max-height:380px}.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:14px;color:var(--soft)}.key li{display:flex;align-items:center;gap:6px}.key i{width:20px;height:12px;border-radius:2px}
+.cards{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;align-items:stretch}
+.card{flex:0 0 100%;scroll-snap-align:start;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.6vw,24px)}
+.card h3{font-size:clamp(21px,2.5vw,25px);line-height:1.15;margin:6px 0 4px}.card .k{margin-top:16px}.card .soft{font-size:14px}.card .d{margin-top:8px;font-size:15px;line-height:1.5}
+figure{margin:0;background:var(--tint);border-radius:12px;padding:14px clamp(14px,2.2vw,20px)}
+figure h4{font-size:16px;line-height:1.35;font-weight:600}figcaption{font-size:13px;line-height:1.45;color:var(--soft);margin-top:8px}
+figure svg{display:block;width:100%;overflow:visible}figure text{font:13px Geist,system-ui,sans-serif;fill:var(--soft)}#ev{margin-top:8px}
+.map svg{max-height:205px}.key{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:13px;color:var(--soft)}.key li{display:flex;align-items:center;gap:6px}.key i{width:20px;height:12px;border-radius:2px}
 .b0{--n:10%}.b1{--n:22%}.b2{--n:36%}.b3{--n:50%}.b4{--n:64%}.b5{--n:81%}.b6{--n:100%}.map path{fill:color-mix(in srgb,var(--acc) var(--n),var(--tint))}.key i{background:color-mix(in srgb,var(--acc) var(--n),var(--tint))}
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:14px;align-items:end}.two p{font-size:15px;line-height:1.35;font-weight:600;margin-bottom:6px}
-.ctl{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:22px;color:var(--soft);font-size:15px}
-.ctl button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}.ctl button:disabled{opacity:.35;cursor:default}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:8px;align-items:end}.two p{font-size:15px;line-height:1.35;font-weight:600;margin-bottom:6px}
+.car{position:relative}#pos{text-align:center;margin-top:12px;color:var(--soft);font-size:14px}
+.car>button{position:absolute;z-index:2;top:50%;translate:0 -50%;width:44px;height:44px;padding:0;box-shadow:0 2px 8px #0002;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}.car>button:disabled{visibility:hidden}#prev{left:-24px}#next{right:-24px}
+@media(max-width:600px){.car>button{top:200px}#prev{left:-16px}#next{right:-16px}}
+@media(min-width:1020px){#prev{left:-60px}#next{right:-60px}}
 </style>
 <section class="tint" id="papers"><div class="w">
 <h2>Latest papers</h2><p>Comments welcome.</p>
+<div class="car"><button id="prev" aria-label="Previous paper">←</button><button id="next" aria-label="Next paper">→</button>
 <div class="cards" id="cards" tabindex="0" role="region" aria-label="Latest papers">
 <article class="card"><figure><h4>Contested elections raise incomes; parliamentary checks alone show no clear effect</h4>
-<div class="two"><div><p>Only contested elections</p><svg id="gv" height="290" role="img" aria-label="With only contested elections, the estimated effect on log real GDP per capita rises from 0.8 to 20.6 over 30 years, with a 95% confidence interval of 4.1 to 39.2 at year 30."></svg></div><div><p>Only parliamentary checks</p><svg id="gh" height="290" role="img" aria-label="With only parliamentary checks, the estimated effect falls from minus 0.2 to minus 5.8 over 30 years, with a 95% confidence interval of minus 23.8 to 11.3 at year 30."></svg></div></div>
+<div class="two"><div><p>Only contested elections</p><svg id="gv" height="215" role="img" aria-label="With only contested elections, the estimated effect on log real GDP per capita rises from 0.8 to 20.6 over 30 years, with a 95% confidence interval of 4.1 to 39.2 at year 30."></svg></div><div><p>Only parliamentary checks</p><svg id="gh" height="215" role="img" aria-label="With only parliamentary checks, the estimated effect falls from minus 0.2 to minus 5.8 over 30 years, with a 95% confidence interval of minus 23.8 to 11.3 at year 30."></svg></div></div>
 <figcaption>Effects on log real GDP per capita, by years after a transition. Shading shows 95% confidence intervals. The paper calls these vertical constraints (contested elections) and horizontal constraints (parliamentary checks).</figcaption></figure>
 <p class="k">Forthcoming · European Journal of Political Research</p><h3>Executive Constraints and Economic Growth</h3><p class="soft">Erick Alvarez Barreno</p><p class="d">Checks by parliament are often credited with democracy’s economic success. I find that they are linked to more private investment, but that contested elections are what raise incomes, through education, health and public spending.</p><div class="acts"><a href="#p-ec">Read the abstract</a></div></article>
 <article class="card"><figure><h4>Labor’s share of income rises in the decade after universal suffrage</h4>
-<svg id="ev" height="340" role="img" aria-label="Event study from 10 years before to 12 years after universal suffrage. Estimates before the reform are between 0.3 and 0.7 points and not distinguishable from zero. Afterwards they rise to 1.7 points after 5 years, 2.2 after 10 years and 3.3 at the last point."></svg>
+<svg id="ev" height="255" role="img" aria-label="Event study from 10 years before to 12 years after universal suffrage. Estimates before the reform are between 0.3 and 0.7 points and not distinguishable from zero. Afterwards they rise to 1.7 points after 5 years, 2.2 after 10 years and 3.3 at the last point."></svg>
 <figcaption>Estimated effect on the labor share, in percentage points, relative to the year before the reform. Bars are 95% confidence intervals. Redrawn from Figure 2 of the working paper.</figcaption></figure>
 <p class="k">Under review</p><h3>Democracy, Workers’ Organization, and the Labor Share of Income</h3><p class="soft">Erick Alvarez Barreno</p><p class="d">Do workers earn a larger share of national income in democracies, and why? Across 97 countries, I find that labor’s share rises by about 1.7 percentage points five years after universal suffrage. The part of democracy most consistently tied to it is a strong, independent civil society, which lets workers organize.</p><div class="acts"><a href="files/Democracy_labor.pdf">Read the paper</a><a href="#p-ls">Read the abstract</a></div></article>
 <article class="card"><figure><h4>New ways to take part in politics have spread across all of Latin America</h4>
@@ -96,7 +99,8 @@ figure svg{display:block;width:100%;overflow:visible}figure text{font:13px Geist
 <figcaption>Active democratic innovations per country, such as policy councils, participatory planning and citizen oversight. Shows the 18 countries in the LATINNO dataset. Redrawn from Figure 3 of the working paper.</figcaption></figure>
 <p class="k">Under review</p><h3>Moving Beyond the Ballot: Participatory Democracy and Well-being in Latin America</h3><p class="soft">Erick Alvarez Barreno</p><p class="d">What we know about participatory democracy comes largely from Brazil’s participatory budgeting. I trace how these innovations spread across 18 countries, and discuss what it would take to show that they improve people’s lives beyond the local level.</p><div class="acts"><a href="files/Moving_Beyond_Ballot.pdf">Read the paper</a><a href="#p-mb">Read the abstract</a></div></article>
 </div>
-<div class="ctl"><button id="prev" aria-label="Previous paper">←</button><span id="pos" aria-live="polite">1 of 3</span><button id="next" aria-label="Next paper">→</button></div>
+</div>
+<p id="pos" aria-live="polite">1 of 3</p>
 </div></section>
 
 <style>.sub{margin-top:36px;padding-bottom:6px}</style>
@@ -171,11 +175,11 @@ const H=[[0.42,0.91,1.43,1.99,2.54,3.09,3.6,4.1,4.58,5.05,5.49,5.92,6.33,6.73,7.
 const E=[[-10,0.7,-1.96,3.36],[-9,0.6,-1.21,2.41],[-8,0.73,-0.93,2.39],[-7,0.35,-1.12,1.81],[-6,0.37,-0.97,1.72],[-5,0.34,-0.98,1.65],[-4,0.45,-0.82,1.72],[-3,0.41,-0.81,1.64],[-2,0.46,-0.7,1.61],[-1,0,null,null],[0,0.68,-0.09,1.46],[1,0.72,-0.07,1.51],[2,0.85,0.03,1.67],[3,0.97,0.1,1.84],[4,1.58,0.45,2.7],[5,1.7,0.5,2.89],[6,1.72,0.4,3.05],[7,1.88,0.48,3.29],[8,2.68,0.68,4.67],[9,2.21,0.65,3.76],[10,2.21,0.54,3.88],[11,2.13,0.36,3.9],[12,3.32,0.84,5.8]];
 const $=i=>document.getElementById(i);
 const line=(x1,y1,x2,y2,c,w=1)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"/>`;
-const growth=(id,d,c)=>{const s=$(id),w=s.clientWidth,h=290,l=30,b=44,X=i=>l+i/30*(w-l-8),Y=v=>10+(42-v)/70*(h-b-10),P=a=>a.map((v,i)=>X(i+1)+' '+Y(v));
+const growth=(id,d,c)=>{const s=$(id),w=s.clientWidth,h=215,l=30,b=44,X=i=>l+i/30*(w-l-8),Y=v=>10+(42-v)/70*(h-b-10),P=a=>a.map((v,i)=>X(i+1)+' '+Y(v));
  s.innerHTML=[-20,0,20,40].map(v=>line(l,Y(v),w,Y(v),v?'var(--line)':'var(--soft)')+`<text x="${l-6}" y="${Y(v)+4}" text-anchor="end">${v<0?'−'+-v:v}</text>`).join('')
  +`<path d="M${P(d[0]).join('L')}L${P(d[2]).reverse().join('L')}Z" fill="${c}" opacity=".17"/><path d="M${P(d[1]).join('L')}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round"/>`
  +[0,10,20,30].map(v=>`<text x="${X(v)}" y="${h-b+18}" text-anchor="middle">${v}</text>`).join('')+`<text x="${(l+w)/2}" y="${h-4}" text-anchor="middle">${w<200?'Years':'Years after a transition'}</text>`};
-const event=()=>{const s=$('ev'),w=s.clientWidth,h=340,l=30,b=44,t=26,X=k=>l+(k+10.7)/23.4*(w-l),Y=v=>t+(6.2-v)/9*(h-b-t);
+const event=()=>{const s=$('ev'),w=s.clientWidth,h=255,l=30,b=44,t=26,X=k=>l+(k+10.7)/23.4*(w-l),Y=v=>t+(6.2-v)/9*(h-b-t);
  let o=[-2,0,2,4,6].map(v=>line(l,Y(v),w,Y(v),v?'var(--line)':'var(--soft)')+`<text x="${l-6}" y="${Y(v)+4}" text-anchor="end">${v<0?'−'+-v:v}</text>`).join('');
  o+=line(X(0),t-4,X(0),h-b,'var(--ink)',1.5)+`<text x="${X(0)}" y="12" text-anchor="middle" style="fill:var(--ink);font-weight:600">Universal suffrage</text>`;
  o+=E.map(([k,p,a,z])=>{const c=k<0?'var(--soft)':'var(--acc)';return(a==null?'':`<g opacity=".38">${line(X(k),Y(a),X(k),Y(z),c,2)}</g>`)+`<circle cx="${X(k)}" cy="${Y(p)}" r="${w<420?3.5:5}" fill="${c}"/>`}).join('');
