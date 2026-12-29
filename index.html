@@ -186,9 +186,14 @@ const event=()=>{const s=$('ev'),w=s.clientWidth,h=255,l=30,b=44,t=26,X=k=>l+(k+
  o+=[-10,-5,0,5,10].map(v=>`<text x="${X(v)}" y="${h-b+18}" text-anchor="middle">${v<0?'−'+-v:v}</text>`).join('')+`<text x="${(l+w)/2}" y="${h-4}" text-anchor="middle">Years before and after the reform</text>`;s.innerHTML=o};
 const draw=()=>{growth('gv',V,'var(--acc)');growth('gh',H,'var(--two)');event()};
 const ro=new ResizeObserver(draw);ro.observe($('ev'));ro.observe($('gv'));draw();
-const car=$('cards'),go=d=>car.scrollBy({left:d*car.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-const at=()=>{const i=Math.round(car.scrollLeft/car.clientWidth);$('prev').disabled=i<1;$('next').disabled=i>=car.children.length-1;$('pos').textContent=(i+1)+' of '+car.children.length};
-$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);car.addEventListener('scroll',at,{passive:true});car.addEventListener('keydown',e=>{if(e.target!==car)return;if(e.key=='ArrowRight'){e.preventDefault();go(1)}if(e.key=='ArrowLeft'){e.preventDefault();go(-1)}});at();
+const car=$('cards'),slides=[...car.children];let cur=0,busy=0;
+const off=i=>slides[i].getBoundingClientRect().left-car.getBoundingClientRect().left;
+const show=()=>{$('prev').disabled=cur<1;$('next').disabled=cur>=slides.length-1;$('pos').textContent=(cur+1)+' of '+slides.length};
+const line_up=()=>{busy=0;if(Math.abs(off(cur))>1)car.scrollTo({left:car.scrollLeft+off(cur),behavior:'instant'})};
+const go=d=>{cur=Math.max(0,Math.min(slides.length-1,cur+d));show();clearTimeout(busy);busy=setTimeout(line_up,700);car.scrollTo({left:car.scrollLeft+off(cur),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})};
+const at=()=>{if(busy)return;cur=slides.reduce((b,_,i)=>Math.abs(off(i))<Math.abs(off(b))?i:b,0);show()};
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);car.addEventListener('scroll',at,{passive:true});car.addEventListener('keydown',e=>{if(e.target!==car)return;if(e.key=='ArrowRight'){e.preventDefault();go(1)}if(e.key=='ArrowLeft'){e.preventDefault();go(-1)}});show();
+const rc=new ResizeObserver(()=>line_up());rc.observe(car);
 const B={
 ec:`@article{alvarezbarreno_executive,\n  author  = {Alvarez Barreno, Erick},\n  title   = {Executive Constraints and Economic Growth},\n  journal = {European Journal of Political Research},\n  year    = {2027},\n  note    = {Forthcoming}\n}`,
 ls:`@unpublished{alvarezbarreno_labor,\n  author = {Alvarez Barreno, Erick},\n  title  = {Democracy, Workers' Organization, and the Labor Share of Income},\n  year   = {2026},\n  note   = {Working paper, University of Bergen}\n}`,
